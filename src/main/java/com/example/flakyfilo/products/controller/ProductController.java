@@ -19,6 +19,11 @@ public class ProductController {
 
     private final ProductService productService;
 
+    @GetMapping("/{id}")
+    public ResponseEntity<ProductResponse> getProduct(@PathVariable long id) {
+        return ResponseEntity.ok(productService.getProduct(id));
+    }
+
     @GetMapping
     public ResponseEntity<List<ProductResponse>> getProducts(@RequestParam(required = false) Boolean active) {
         return ResponseEntity.ok(productService.getProducts(active));

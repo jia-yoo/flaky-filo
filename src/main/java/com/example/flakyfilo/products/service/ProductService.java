@@ -25,6 +25,13 @@ public class ProductService {
         return list.stream().map(prod -> new ProductResponse(prod.getId(), prod.getName(), prod.isActive())).toList();
     }
 
+    @Transactional(readOnly = true)
+    public ProductResponse getProduct(Long id) {
+        Product prod = productRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        return new ProductResponse(prod.getId(), prod.getName(), prod.isActive());
+    }
+
     @Transactional
     public Long createProduct(ProductCreateRequest request) {
         if (productRepository.existsByName(request.name())) {
