@@ -1,5 +1,6 @@
 package com.example.flakyfilo.products.service;
 
+import com.example.flakyfilo.products.dto.ProductActiveRequest;
 import com.example.flakyfilo.products.dto.ProductCreateRequest;
 import com.example.flakyfilo.products.dto.ProductResponse;
 import com.example.flakyfilo.products.dto.ProductUpdateRequest;
@@ -49,6 +50,15 @@ public class ProductService {
         if(productRepository.existsByNameAndIdNot(request.name(), id)) throw new ResponseStatusException(HttpStatus.CONFLICT);
 
         prod.changeName(request.name());
+
+        return new ProductResponse(prod.getId(), prod.getName(), prod.isActive());
+    }
+
+    @Transactional
+    public ProductResponse updateProductActive (Long id, ProductActiveRequest request) {
+        Product prod = productRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        prod.changeActive(request.active());
 
         return new ProductResponse(prod.getId(), prod.getName(), prod.isActive());
     }

@@ -1,5 +1,6 @@
 package com.example.flakyfilo.products.controller;
 
+import com.example.flakyfilo.products.dto.ProductActiveRequest;
 import com.example.flakyfilo.products.dto.ProductCreateRequest;
 import com.example.flakyfilo.products.dto.ProductResponse;
 import com.example.flakyfilo.products.dto.ProductUpdateRequest;
@@ -39,5 +40,11 @@ public class ProductController {
     public	ResponseEntity<ProductResponse> updateProduct (@PathVariable long id, @Valid @RequestBody ProductUpdateRequest request) {
 
         return ResponseEntity.ok(productService.updateProduct(id, request));
+    }
+
+    @PatchMapping("/{id}/active")
+    public	ResponseEntity<ProductResponse> updateProductActive (@PathVariable long id, @Valid @RequestBody ProductActiveRequest request) {
+
+        return ResponseEntity.ok(productService.updateProductActive(id, request));
     }
 }
