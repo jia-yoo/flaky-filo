@@ -1,16 +1,16 @@
 package com.example.flakyfilo.products.controller;
 
 import com.example.flakyfilo.products.dto.ProductCreateRequest;
+import com.example.flakyfilo.products.dto.ProductResponse;
 import com.example.flakyfilo.products.service.ProductService;
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/products")
@@ -18,6 +18,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class ProductController {
 
     private final ProductService productService;
+
+    @GetMapping
+    public ResponseEntity<List<ProductResponse>> getProducts(@RequestParam(required = false) Boolean active) {
+        return ResponseEntity.ok(productService.getProducts(active));
+    }
 
     @PostMapping
     public ResponseEntity<Long> createProduct(@RequestBody @Valid ProductCreateRequest createRequest) {

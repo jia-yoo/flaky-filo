@@ -1,6 +1,7 @@
 package com.example.flakyfilo.products.service;
 
 import com.example.flakyfilo.products.dto.ProductCreateRequest;
+import com.example.flakyfilo.products.dto.ProductResponse;
 import com.example.flakyfilo.products.entity.Product;
 import com.example.flakyfilo.products.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
@@ -9,11 +10,20 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ProductService {
 
     private final ProductRepository productRepository;
+
+    @Transactional(readOnly = true)
+    public List<ProductResponse> getProducts(Boolean active) {
+        List<Product> list = active == null ? productRepository.findAll() : productRepository.findAllByActive(active);
+
+        return list.stream().map(prod -> new ProductResponse(prod.getId(), prod.getName(), prod.isActive())).toList();
+    }
 
     @Transactional
     public Long createProduct(ProductCreateRequest request) {
