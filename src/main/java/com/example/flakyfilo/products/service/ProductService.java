@@ -2,6 +2,7 @@ package com.example.flakyfilo.products.service;
 
 import com.example.flakyfilo.products.dto.ProductCreateRequest;
 import com.example.flakyfilo.products.dto.ProductResponse;
+import com.example.flakyfilo.products.dto.ProductUpdateRequest;
 import com.example.flakyfilo.products.entity.Product;
 import com.example.flakyfilo.products.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
@@ -39,5 +40,16 @@ public class ProductService {
         }
 
         return productRepository.save(new Product(request.name())).getId();
+    }
+
+    @Transactional
+    public ProductResponse updateProduct (Long id, ProductUpdateRequest request) {
+
+        Product prod = productRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        if(productRepository.existsByNameAndIdNot(request.name(), id)) throw new ResponseStatusException(HttpStatus.CONFLICT);
+
+        prod.changeName(request.name());
+
+        return new ProductResponse(prod.getId(), prod.getName(), prod.isActive());
     }
 }

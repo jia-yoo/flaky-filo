@@ -23,4 +23,10 @@ public class Product {
 
     @Column(nullable = false)
     private boolean active = true;
+
+    public Product changeName(String name) {
+        this.name = name;
+
+        return this;
+    }
 }

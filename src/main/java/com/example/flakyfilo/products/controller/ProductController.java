@@ -2,6 +2,7 @@ package com.example.flakyfilo.products.controller;
 
 import com.example.flakyfilo.products.dto.ProductCreateRequest;
 import com.example.flakyfilo.products.dto.ProductResponse;
+import com.example.flakyfilo.products.dto.ProductUpdateRequest;
 import com.example.flakyfilo.products.service.ProductService;
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
@@ -30,7 +31,13 @@ public class ProductController {
     }
 
     @PostMapping
-    public ResponseEntity<Long> createProduct(@RequestBody @Valid ProductCreateRequest createRequest) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(productService.createProduct(createRequest));
+    public ResponseEntity<Long> createProduct(@RequestBody @Valid ProductCreateRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(productService.createProduct(request));
+    }
+
+    @PatchMapping("/{id}")
+    public	ResponseEntity<ProductResponse> updateProduct (@PathVariable long id, @Valid @RequestBody ProductUpdateRequest request) {
+
+        return ResponseEntity.ok(productService.updateProduct(id, request));
     }
 }
