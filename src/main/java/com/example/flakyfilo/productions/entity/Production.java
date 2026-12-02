@@ -1,5 +1,6 @@
-package com.example.flakyfilo.products.entity;
+package com.example.flakyfilo.productions.entity;
 
+import com.example.flakyfilo.products.entity.Product;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;

@@ -1,12 +1,12 @@
 package com.example.flakyfilo.productions.service;
 
-import com.example.flakyfilo.products.dto.ProductionCreateRequest;
-import com.example.flakyfilo.products.dto.ProductionResponse;
-import com.example.flakyfilo.products.dto.ProductionUpdateRequest;
+import com.example.flakyfilo.productions.dto.ProductionCreateRequest;
+import com.example.flakyfilo.productions.dto.ProductionResponse;
+import com.example.flakyfilo.productions.dto.ProductionUpdateRequest;
+import com.example.flakyfilo.productions.entity.Production;
+import com.example.flakyfilo.productions.repository.ProductionRepository;
 import com.example.flakyfilo.products.entity.Product;
-import com.example.flakyfilo.products.entity.Production;
 import com.example.flakyfilo.products.repository.ProductRepository;
-import com.example.flakyfilo.products.repository.ProductionRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
