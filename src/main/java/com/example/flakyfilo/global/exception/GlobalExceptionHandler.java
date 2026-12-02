@@ -21,6 +21,10 @@ public class GlobalExceptionHandler {
                 if("product_name_key".equals(cve.getConstraintName()) && "23505".equals(cve.getSQLState())) {
                     return ResponseEntity.status(HttpStatus.CONFLICT).body("이미 존재하는 상품명입니다.");
                 }
+
+                if("uk_production_product_date".equals(cve.getConstraintName()) && "23505".equals(cve.getSQLState())) {
+                    return ResponseEntity.status(HttpStatus.CONFLICT).body("동일 상품·동일 날짜의 생산 기록이 이미 존재합니다.");
+                }
             }
         }
 
