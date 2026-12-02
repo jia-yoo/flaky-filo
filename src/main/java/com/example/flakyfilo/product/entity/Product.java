@@ -1,4 +1,4 @@
-package com.example.flakyfilo.products.entity;
+package com.example.flakyfilo.product.entity;
 
 import jakarta.persistence.*;
 import lombok.AccessLevel;

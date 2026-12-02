@@ -1,4 +1,4 @@
-package com.example.flakyfilo.products.dto;
+package com.example.flakyfilo.product.dto;
 
 import jakarta.validation.constraints.NotNull;
 

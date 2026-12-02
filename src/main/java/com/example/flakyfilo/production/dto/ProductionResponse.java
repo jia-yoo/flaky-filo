@@ -1,4 +1,4 @@
-package com.example.flakyfilo.productions.dto;
+package com.example.flakyfilo.production.dto;
 
 import java.time.LocalDate;
 

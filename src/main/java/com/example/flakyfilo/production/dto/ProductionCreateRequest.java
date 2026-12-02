@@ -1,4 +1,4 @@
-package com.example.flakyfilo.productions.dto;
+package com.example.flakyfilo.production.dto;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;

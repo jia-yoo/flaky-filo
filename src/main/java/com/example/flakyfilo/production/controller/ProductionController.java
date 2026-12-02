@@ -1,9 +1,9 @@
-package com.example.flakyfilo.productions.controller;
+package com.example.flakyfilo.production.controller;
 
-import com.example.flakyfilo.productions.dto.ProductionCreateRequest;
-import com.example.flakyfilo.productions.dto.ProductionResponse;
-import com.example.flakyfilo.productions.dto.ProductionUpdateRequest;
-import com.example.flakyfilo.productions.service.ProductionService;
+import com.example.flakyfilo.production.dto.ProductionCreateRequest;
+import com.example.flakyfilo.production.dto.ProductionResponse;
+import com.example.flakyfilo.production.dto.ProductionUpdateRequest;
+import com.example.flakyfilo.production.service.ProductionService;
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;

@@ -1,6 +1,6 @@
-package com.example.flakyfilo.products.repository;
+package com.example.flakyfilo.product.repository;
 
-import com.example.flakyfilo.products.entity.Product;
+import com.example.flakyfilo.product.entity.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

@@ -1,10 +1,10 @@
-package com.example.flakyfilo.products.controller;
+package com.example.flakyfilo.product.controller;
 
-import com.example.flakyfilo.products.dto.ProductActiveRequest;
-import com.example.flakyfilo.products.dto.ProductCreateRequest;
-import com.example.flakyfilo.products.dto.ProductResponse;
-import com.example.flakyfilo.products.dto.ProductUpdateRequest;
-import com.example.flakyfilo.products.service.ProductService;
+import com.example.flakyfilo.product.dto.ProductActiveRequest;
+import com.example.flakyfilo.product.dto.ProductCreateRequest;
+import com.example.flakyfilo.product.dto.ProductResponse;
+import com.example.flakyfilo.product.dto.ProductUpdateRequest;
+import com.example.flakyfilo.product.service.ProductService;
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
