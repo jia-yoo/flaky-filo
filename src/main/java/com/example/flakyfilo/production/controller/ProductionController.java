@@ -15,7 +15,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/productions")
+@RequestMapping("/api/production")
 @RequiredArgsConstructor(access = AccessLevel.PROTECTED)
 public class ProductionController {
 
